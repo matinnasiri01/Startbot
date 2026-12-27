@@ -8,10 +8,9 @@ import (
 	"strings"
 )
 
-// getenv در main_worker.go (Cloudflare) و main_local.go (اجرای عادی) مقداردهی می‌شود.
 var getenv = func(string) string { return "" }
 
-const welcomeText = "سلام! 👋\nربات روی Cloudflare Workers با Go و Webhook کار می‌کند."
+const welcomeText = "سلام! 👋\nاینجا خط 14 کد گولنگ هست"
 
 type update struct {
 	Message *struct {
@@ -22,8 +21,6 @@ type update struct {
 	} `json:"message"`
 }
 
-// جواب مستقیم به Webhook: تلگرام همین JSON را به‌عنوان sendMessage اجرا می‌کند؛
-// پس توکن ربات داخل Worker لازم نیست.
 type sendMessage struct {
 	Method string `json:"method"`
 	ChatID int64  `json:"chat_id"`
@@ -59,7 +56,7 @@ func webhookHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	var u update
 	if err := json.Unmarshal(body, &u); err != nil || u.Message == nil || !isStart(u.Message.Text) {
-		w.WriteHeader(http.StatusOK) // غیر از /start: بی‌صدا نادیده بگیر
+		w.WriteHeader(http.StatusOK)
 		return
 	}
 
