@@ -1,0 +1,9 @@
+name = "start-bot-go"          # باید با نام Worker در داشبورد Cloudflare یکی باشد
+main = "build/worker.mjs"
+# اگر wrangler خطای تاریخ داد، تاریخی قدیمی‌تر یا برابر با نسخه نصب‌شده بگذار.
+compatibility_date = "2025-06-01"
+
+# پوشه build/ (worker.mjs و app.wasm) از قبل ساخته و commit شده؛ پس Cloudflare برای Deploy به Go نیاز ندارد.
+# اگر می‌خواهی Cloudflare خودش بسازد (Build image شامل Go است)، این دو خط را از حالت کامنت دربیاور:
+# [build]
+command = "npm run build"
